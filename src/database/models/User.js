@@ -26,22 +26,6 @@ export default (sequelize, DataTypes) => {
                 allowNull: false,
                 field: 'last_name',
             },
-            sex: {
-                type: DataTypes.TEXT,
-            },
-            birthDate: {
-                type: DataTypes.DATE,
-                field: 'birth_date',
-            },
-            city: {
-                type: DataTypes.TEXT,
-            },
-            club: {
-                type: DataTypes.TEXT,
-            },
-            notes: {
-                type: DataTypes.TEXT,
-            },
         },
         {
             tableName: 'users',
@@ -49,7 +33,7 @@ export default (sequelize, DataTypes) => {
         },
     );
 
-    User.associate = ({ UserRole, Group, GroupPlayer }) => {
+    User.associate = ({ UserRole, Group, GroupPlayer, Token }) => {
         User.belongsToMany(Group, {
             as: 'groups',
             through: GroupPlayer,
@@ -59,6 +43,7 @@ export default (sequelize, DataTypes) => {
         User.hasMany(UserRole, {
             foreignKey: 'userId',
         });
+        User.hasMany(Token, { foreignKey: 'userId' });
     };
 
     return User;
