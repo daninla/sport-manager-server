@@ -22,6 +22,10 @@ class UserService {
             password_hash: hashPassword,
         });
 
+        const rolePlayer = await db.Role.findOne({ where: { title: 'player' } });
+
+        await db.UserRole.create({ userId: user.id, roleId: rolePlayer.id });
+
         const userDto = new UserDto(user);
         const tokens = await tokenService.generateTokens({ ...userDto });
 
